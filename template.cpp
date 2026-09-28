@@ -124,6 +124,16 @@ void heap_sort(vector<int>& arr,int n){
     }
 }
 
+int binary_search(vector<int>& arr,int left,int right,int target){
+    if(right >= left){
+    int mid = left + (right - left)/2;
+    if(arr[mid] == target) return mid;
+    else if(arr[mid] > target) return binary_search(arr,left,mid-1,target);
+    else return binary_search(arr,mid+1,right,target);
+    }
+    return -1;
+}
+
 int main(){
     vector<int> arr = {12,5,7,9,3,11,0,125};
 
@@ -140,5 +150,9 @@ int main(){
    for(int i=0;i<arr.size();i++){
         cout << arr[i] << " ";
     }cout << "\n";
+
+    //search 
+    int idx = binary_search(arr,0,arr.size()-1,125);
+    cout << "Found 14 at index " << idx << " ";
 
 }
