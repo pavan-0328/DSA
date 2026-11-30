@@ -270,7 +270,7 @@ class Person{
 
 }
 
-int main(){
+int main(){S
 
     Teacher T1; // ". " operator is used to access the mehtods and properties in of the class object;
 
